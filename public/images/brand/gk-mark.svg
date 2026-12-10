@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" fill="none" role="img" aria-label="GK">
+  <defs>
+    <linearGradient id="g1" x1="8" y1="4" x2="112" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2E2B4"/>
+      <stop offset="28%" stop-color="#D4AF37"/>
+      <stop offset="55%" stop-color="#A67C2D"/>
+      <stop offset="78%" stop-color="#E8C96A"/>
+      <stop offset="100%" stop-color="#6B4E1E"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="20" y1="10" x2="100" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF6D6"/>
+      <stop offset="45%" stop-color="#C9A227"/>
+      <stop offset="100%" stop-color="#3F2C12"/>
+    </linearGradient>
+  </defs>
+  <!-- G -->
+  <path fill="url(#g1)" d="M58 12c-20 0-38 15-38 33s18 33 38 33c12.5 0 23.5-5.5 30-14.5l-11.5-7.5C72.5 63 65.5 66 58 66c-13 0-23.5-9.2-23.5-21S45 24 58 24c8.8 0 16.2 3.8 20.2 9.8l-12.7 8.2H92V12H58z"/>
+  <!-- K stem + arms -->
+  <path fill="url(#g2)" d="M68 18h14v54H68V18zm16.5 22L98 18h16.5L97.5 43.5 115.5 72H98.5L84.5 50.5 84.5 40z"/>
+</svg>

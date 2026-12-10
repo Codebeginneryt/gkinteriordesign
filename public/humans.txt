@@ -1,0 +1,12 @@
+/* TEAM */
+Company: GK Interior Inside Studio
+Founder: Govind Ram
+Location: Gurugram, Haryana, India
+Contact: insidestudio1998@gmail.com
+Phone: +91 8398094695, +91 8053540052
+
+/* SITE */
+Domain: https://gkinteriordesign.com
+Standards: HTML5, CSS3, ES Modules
+Components: React, Vite, Tailwind CSS
+Language: English (India)

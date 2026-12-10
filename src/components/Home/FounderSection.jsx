@@ -1,0 +1,73 @@
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import Button from '@/components/ui/Button'
+import { SITE } from '@/lib/constants'
+import { aboutCopy } from '@/data/content'
+
+export default function FounderSection() {
+  const sectionRef = useRef(null)
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('.founder-copy > *', {
+        y: 30,
+        opacity: 0,
+        stagger: 0.1,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 72%' },
+      })
+      gsap.from('.founder-image', {
+        x: 50,
+        opacity: 0,
+        duration: 1.15,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 72%' },
+      })
+    }, sectionRef)
+    return () => ctx.revert()
+  }, [])
+
+  return (
+    <section ref={sectionRef} className="bg-cream">
+      <div className="grid lg:grid-cols-2">
+        <div className="founder-copy order-2 flex flex-col justify-center px-5 py-12 sm:px-8 sm:py-16 md:px-14 lg:order-1 lg:px-16 lg:py-24">
+          <p className="text-[10px] uppercase tracking-luxury text-mute sm:text-[11px]">
+            Leadership
+          </p>
+          <h2 className="mt-3 font-display text-[clamp(2rem,7vw,3.75rem)] font-medium leading-none text-ink sm:mt-4 md:text-5xl lg:text-6xl">
+            Principal
+            <br />
+            Director
+          </h2>
+          <p className="mt-4 font-display text-xl italic text-ink-soft sm:mt-6 sm:text-2xl md:text-3xl">
+            &ldquo;My designs are sincere, practical and unforced.&rdquo;
+          </p>
+          <p className="mt-5 max-w-lg text-[14px] leading-relaxed text-mute sm:mt-6 sm:text-[15px]">
+            {aboutCopy.founderBio}
+          </p>
+          <div className="mt-6 sm:mt-8">
+            <p className="font-display text-xl text-ink sm:text-2xl">{SITE.founder.name}</p>
+            <p className="mt-1 text-[10px] uppercase tracking-luxury text-gold-deep sm:text-[11px]">
+              {SITE.founder.role}
+            </p>
+          </div>
+          <div className="mt-6 sm:mt-8">
+            <Button to="/about" variant="solid">
+              Read More
+            </Button>
+          </div>
+        </div>
+
+        <div className="founder-image order-1 relative min-h-[42vh] overflow-hidden sm:min-h-[55vh] lg:order-2">
+          <img
+            src="/images/rebim-2/interior-3.png"
+            alt="Interior crafted under GK Interior leadership"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-l from-transparent to-cream/10" />
+        </div>
+      </div>
+    </section>
+  )
+}
