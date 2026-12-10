@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SITE, NAV_LINKS } from '@/lib/constants'
 import Logo from '@/components/common/Logo'
+import ArrowIcon from '@/components/ui/ArrowIcon'
 
 export default function Footer() {
   return (
@@ -30,11 +31,11 @@ export default function Footer() {
               />
               <button
                 type="submit"
-                className="shrink-0 px-3 py-2 transition hover:opacity-90"
+                className="inline-flex shrink-0 items-center justify-center px-3 py-2 transition hover:opacity-90"
                 style={{ backgroundColor: '#1c1712', color: '#faf7f0' }}
                 aria-label="Subscribe"
               >
-                →
+                <ArrowIcon className="h-3.5 w-3.5" />
               </button>
             </form>
             <div className="mt-8 sm:mt-10">

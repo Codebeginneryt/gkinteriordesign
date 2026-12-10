@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import PageHero from '@/components/common/PageHero'
 import SEO from '@/components/SEO/SEO'
+import ArrowIcon from '@/components/ui/ArrowIcon'
 import { SITE } from '@/lib/constants'
 import { pagesSEO, breadcrumbSchema, localBusinessSchema } from '@/lib/seo'
 
@@ -141,9 +142,10 @@ export default function ContactPage() {
 
             <button
               type="submit"
-              className="mt-8 w-full bg-ink px-6 py-3.5 text-[12px] uppercase tracking-wide-luxury text-cream transition hover:bg-gold-deep sm:mt-10 sm:w-auto sm:px-8"
+              className="mt-8 inline-flex w-full items-center justify-center gap-2 bg-ink px-6 py-3.5 text-[12px] uppercase tracking-wide-luxury text-cream transition hover:bg-gold-deep sm:mt-10 sm:w-auto sm:px-8"
             >
-              {sent ? 'Message noted' : 'Send enquiry'} ↗
+              <span>{sent ? 'Message noted' : 'Send enquiry'}</span>
+              <ArrowIcon className="h-3.5 w-3.5 shrink-0" />
             </button>
             {sent && (
               <p className="mt-4 text-sm text-mute">

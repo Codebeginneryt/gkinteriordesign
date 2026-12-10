@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { cn } from '@/lib/utils'
+import ArrowIcon from '@/components/ui/ArrowIcon'
 
 const base =
   'inline-flex items-center justify-center gap-2 px-5 py-3 text-[12px] font-medium uppercase tracking-[0.12em] transition-all duration-500 sm:px-7 sm:py-3.5 sm:text-[14px] sm:tracking-[0.14em]'
@@ -39,11 +40,17 @@ export default function Button({
   const classes = cn(base, variants[variant], className)
   const mergedStyle = { ...variantStyles[variant], ...style }
 
+  const content = (
+    <>
+      <span>{children}</span>
+      <ArrowIcon className="h-3.5 w-3.5 shrink-0" />
+    </>
+  )
+
   if (to) {
     return (
       <Link to={to} className={classes} style={mergedStyle} {...props}>
-        <span>{children}</span>
-        <span aria-hidden>↗</span>
+        {content}
       </Link>
     )
   }
@@ -51,8 +58,7 @@ export default function Button({
   if (href) {
     return (
       <a href={href} className={classes} style={mergedStyle} {...props}>
-        <span>{children}</span>
-        <span aria-hidden>↗</span>
+        {content}
       </a>
     )
   }
@@ -60,8 +66,7 @@ export default function Button({
   const Comp = as
   return (
     <Comp className={classes} style={mergedStyle} {...props}>
-      <span>{children}</span>
-      <span aria-hidden>↗</span>
+      {content}
     </Comp>
   )
 }

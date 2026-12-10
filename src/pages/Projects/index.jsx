@@ -293,10 +293,24 @@ export default function ProjectsPage() {
                       {project.location}
                     </p>
                     <p
-                      className="mt-3 text-[11px] uppercase tracking-[0.16em] sm:mt-4 sm:text-[12px]"
+                      className="mt-3 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] sm:mt-4 sm:text-[12px]"
                       style={{ color: '#faf7f0' }}
                     >
-                      View gallery →
+                      <span>View gallery</span>
+                      <svg
+                        className="h-3 w-3 shrink-0"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M3 8h10M9 4l4 4-4 4"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
                     </p>
                   </div>
                 </article>

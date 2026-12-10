@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SITE } from '@/lib/constants'
+import ArrowIcon from '@/components/ui/ArrowIcon'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -81,21 +82,23 @@ export default function HeroSection() {
         <div className="hero-cta mt-7 flex w-full flex-col gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
           <Link
             to="/projects"
-            className="inline-flex items-center justify-center px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] transition-opacity hover:opacity-90 sm:px-8 sm:text-[14px] sm:tracking-[0.16em]"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] transition-opacity hover:opacity-90 sm:px-8 sm:text-[14px] sm:tracking-[0.16em]"
             style={{ backgroundColor: '#faf7f0', color: '#1c1712' }}
           >
-            View Projects ↗
+            <span>View Projects</span>
+            <ArrowIcon className="h-3.5 w-3.5 shrink-0" />
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center justify-center px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] transition-opacity hover:opacity-90 sm:px-8 sm:text-[14px] sm:tracking-[0.16em]"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] transition-opacity hover:opacity-90 sm:px-8 sm:text-[14px] sm:tracking-[0.16em]"
             style={{
               backgroundColor: 'rgba(250,247,240,0.12)',
               color: '#faf7f0',
               border: '1px solid rgba(250,247,240,0.9)',
             }}
           >
-            Let&apos;s Talk ↗
+            <span>Let&apos;s Talk</span>
+            <ArrowIcon className="h-3.5 w-3.5 shrink-0" />
           </Link>
         </div>
 
