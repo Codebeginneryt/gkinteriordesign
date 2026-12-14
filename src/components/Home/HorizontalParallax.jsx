@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Button from '@/components/ui/Button'
 import { projects } from '@/data/content'
+import { DESKTOP_MQ } from '@/lib/media'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -55,44 +56,52 @@ export default function HorizontalParallax() {
     const progress = progressRef.current
     if (!section || !track) return undefined
 
-    const ctx = gsap.context(() => {
-      const getTravel = () => {
-        const stage = section.querySelector('.parallax-stage')
-        const stageWidth = stage?.clientWidth ?? window.innerWidth
-        return Math.max(track.scrollWidth - stageWidth + 24, 0)
-      }
+    const mq = window.matchMedia(DESKTOP_MQ)
+    let ctx
 
-      // No pin — pin + SPA navigation was causing blank project pages
-      gsap.to(track, {
-        x: () => -getTravel(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 70%',
-          end: 'bottom top',
-          scrub: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (progress) {
-              progress.style.transform = `scaleX(${self.progress})`
-            }
+    const setup = () => {
+      ctx?.revert()
+      ctx = undefined
+      if (!mq.matches) return
+
+      ctx = gsap.context(() => {
+        const getTravel = () => {
+          const stage = section.querySelector('.parallax-stage')
+          const stageWidth = stage?.clientWidth ?? window.innerWidth
+          return Math.max(track.scrollWidth - stageWidth + 24, 0)
+        }
+
+        gsap.to(track, {
+          x: () => -getTravel(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 70%',
+            end: 'bottom top',
+            scrub: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              if (progress) {
+                progress.style.transform = `scaleX(${self.progress})`
+              }
+            },
           },
-        },
-      })
-    }, section)
+        })
+      }, section)
+    }
 
-    const onResize = () => ScrollTrigger.refresh()
-    window.addEventListener('resize', onResize)
+    setup()
+    mq.addEventListener('change', setup)
     return () => {
-      window.removeEventListener('resize', onResize)
-      ctx.revert()
+      mq.removeEventListener('change', setup)
+      ctx?.revert()
     }
   }, [])
 
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-y border-line py-12 sm:py-16 md:py-20"
+      className="relative hidden overflow-hidden border-y border-line py-12 md:block md:py-16 lg:py-20"
       style={{
         background:
           'linear-gradient(180deg, #f4f0e6 0%, #faf7f0 45%, #efe8da 100%)',

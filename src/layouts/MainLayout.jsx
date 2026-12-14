@@ -10,7 +10,7 @@ export default function MainLayout() {
 
   return (
     <LenisProvider>
-      <div className="relative flex min-h-screen flex-col bg-cream text-ink">
+      <div className="relative flex min-h-screen max-w-[100%] flex-col overflow-x-hidden bg-cream text-ink">
         <ScrollToTop />
         <CustomCursor />
         <Navbar />

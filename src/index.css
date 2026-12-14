@@ -28,6 +28,8 @@ html {
   scroll-behavior: auto;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 html.lenis,
@@ -42,6 +44,7 @@ html.lenis body {
 body {
   margin: 0;
   min-width: 320px;
+  max-width: 100%;
   font-family: var(--font-display);
   background: var(--color-cream);
   color: var(--color-ink);
@@ -52,6 +55,11 @@ body {
   letter-spacing: 0.01em;
   font-size: 16px;
   line-height: 1.55;
+}
+
+#root {
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 @media (min-width: 768px) {

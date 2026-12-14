@@ -26,7 +26,7 @@ export default function FeaturedWorks() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="bg-cream py-16 sm:py-24 md:py-32">
+    <section ref={sectionRef} className="overflow-x-hidden bg-cream py-16 sm:py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-10">
         <div className="flex flex-col items-start justify-between gap-6 sm:gap-8 md:flex-row md:items-end">
           <SectionHeading
@@ -40,7 +40,7 @@ export default function FeaturedWorks() {
         </div>
 
         <div
-          className="mt-10 grid gap-4 sm:mt-14 sm:gap-5 md:grid-cols-2 lg:grid-cols-3"
+          className="mt-10 grid gap-4 overflow-hidden sm:mt-14 sm:gap-5 md:grid-cols-2 lg:grid-cols-3"
           style={{ perspective: '1200px' }}
         >
           {featured.map((project) => (

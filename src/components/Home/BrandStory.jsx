@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Button from '@/components/ui/Button'
 import { aboutCopy } from '@/data/content'
+import { DESKTOP_MQ } from '@/lib/media'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -10,13 +11,20 @@ export default function BrandStory() {
   const sectionRef = useRef(null)
 
   useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return undefined
+
     const ctx = gsap.context(() => {
+      const desktop = window.matchMedia(DESKTOP_MQ).matches
+
       gsap.from('.brand-image', {
-        x: -60,
+        // Horizontal slide overflows mobile — use vertical only under md
+        ...(desktop ? { x: -60 } : { y: 36 }),
         opacity: 0,
         duration: 1.2,
         ease: 'power3.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 70%' },
+        immediateRender: false,
+        scrollTrigger: { trigger: section, start: 'top 70%' },
       })
       gsap.from('.brand-copy > *', {
         y: 36,
@@ -24,14 +32,15 @@ export default function BrandStory() {
         duration: 0.9,
         stagger: 0.12,
         ease: 'power3.out',
+        immediateRender: false,
         scrollTrigger: { trigger: '.brand-copy', start: 'top 75%' },
       })
-    }, sectionRef)
+    }, section)
     return () => ctx.revert()
   }, [])
 
   return (
-    <section ref={sectionRef} className="bg-cream">
+    <section ref={sectionRef} className="overflow-x-hidden bg-cream">
       <div className="grid min-h-[80vh] lg:grid-cols-2">
         <div className="brand-image relative min-h-[42vh] overflow-hidden sm:min-h-[50vh] lg:min-h-full">
           <img

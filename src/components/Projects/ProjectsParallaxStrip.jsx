@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projects } from '@/data/content'
+import { DESKTOP_MQ } from '@/lib/media'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -21,35 +22,46 @@ export default function ProjectsParallaxStrip() {
     const track = trackRef.current
     if (!section || !track) return undefined
 
-    const ctx = gsap.context(() => {
-      const getTravel = () =>
-        Math.max(track.scrollWidth - section.clientWidth, 0)
+    const mq = window.matchMedia(DESKTOP_MQ)
+    let ctx
 
-      gsap.to(track, {
-        x: () => -getTravel(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 75%',
-          end: () => `+=${Math.max(getTravel() * 0.7, window.innerHeight * 0.5)}`,
-          scrub: 1.15,
-          invalidateOnRefresh: true,
-        },
-      })
-    }, section)
+    const setup = () => {
+      ctx?.revert()
+      ctx = undefined
+      gsap.set(track, { clearProps: 'transform' })
+      if (!mq.matches) return
 
-    const onResize = () => ScrollTrigger.refresh()
-    window.addEventListener('resize', onResize)
+      ctx = gsap.context(() => {
+        const getTravel = () =>
+          Math.max(track.scrollWidth - section.clientWidth, 0)
+
+        gsap.to(track, {
+          x: () => -getTravel(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 75%',
+            end: () =>
+              `+=${Math.max(getTravel() * 0.7, window.innerHeight * 0.5)}`,
+            scrub: 1.15,
+            invalidateOnRefresh: true,
+          },
+        })
+      }, section)
+    }
+
+    setup()
+    mq.addEventListener('change', setup)
     return () => {
-      window.removeEventListener('resize', onResize)
-      ctx.revert()
+      mq.removeEventListener('change', setup)
+      ctx?.revert()
     }
   }, [])
 
   return (
     <section
       ref={sectionRef}
-      className="overflow-hidden border-b border-line bg-cream py-8 sm:py-10"
+      className="hidden overflow-hidden border-b border-line bg-cream py-8 md:block md:py-10"
     >
       <div className="mb-4 px-4 sm:mb-5 sm:px-6 md:px-10">
         <p className="text-[10px] uppercase tracking-luxury text-mute sm:text-[11px]">

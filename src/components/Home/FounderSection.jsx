@@ -3,33 +3,42 @@ import gsap from 'gsap'
 import Button from '@/components/ui/Button'
 import { SITE } from '@/lib/constants'
 import { aboutCopy } from '@/data/content'
+import { DESKTOP_MQ } from '@/lib/media'
 
 export default function FounderSection() {
   const sectionRef = useRef(null)
 
   useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return undefined
+
     const ctx = gsap.context(() => {
+      const desktop = window.matchMedia(DESKTOP_MQ).matches
+
       gsap.from('.founder-copy > *', {
         y: 30,
         opacity: 0,
         stagger: 0.1,
         duration: 0.9,
         ease: 'power3.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 72%' },
+        immediateRender: false,
+        scrollTrigger: { trigger: section, start: 'top 72%' },
       })
       gsap.from('.founder-image', {
-        x: 50,
+        // Horizontal slide overflows mobile — use vertical only under md
+        ...(desktop ? { x: 50 } : { y: 36 }),
         opacity: 0,
         duration: 1.15,
         ease: 'power3.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 72%' },
+        immediateRender: false,
+        scrollTrigger: { trigger: section, start: 'top 72%' },
       })
-    }, sectionRef)
+    }, section)
     return () => ctx.revert()
   }, [])
 
   return (
-    <section ref={sectionRef} className="bg-cream">
+    <section ref={sectionRef} className="overflow-x-hidden bg-cream">
       <div className="grid lg:grid-cols-2">
         <div className="founder-copy order-2 flex flex-col justify-center px-5 py-12 sm:px-8 sm:py-16 md:px-14 lg:order-1 lg:px-16 lg:py-24">
           <p className="text-[10px] uppercase tracking-luxury text-mute sm:text-[11px]">

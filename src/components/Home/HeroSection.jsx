@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SITE } from '@/lib/constants'
 import ArrowIcon from '@/components/ui/ArrowIcon'
+import { DESKTOP_MQ } from '@/lib/media'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -51,16 +52,19 @@ export default function HeroSection() {
         .from('.hero-cta', { y: 18, opacity: 0, duration: 0.75 }, '-=0.5')
         .from('.hero-scroll', { opacity: 0, duration: 0.7 }, '-=0.35')
 
-      gsap.to('.hero-slide img', {
-        scale: 1.1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      })
+      // Scroll parallax on hero images — desktop only
+      if (window.matchMedia(DESKTOP_MQ).matches) {
+        gsap.to('.hero-slide img', {
+          scale: 1.1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        })
+      }
     }, rootRef)
 
     return () => ctx.revert()
