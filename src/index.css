@@ -76,6 +76,32 @@ a {
   text-decoration: none;
 }
 
+a.social-icon-link {
+  color: #1c1712;
+  border: 1px solid rgba(28, 23, 18, 0.25);
+  background-color: transparent;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+a.social-icon-link svg {
+  color: #1c1712;
+}
+
+a.social-icon-link:hover,
+a.social-icon-link:focus-visible {
+  color: #faf7f0;
+  background-color: #1c1712;
+  border-color: #1c1712;
+}
+
+a.social-icon-link:hover svg,
+a.social-icon-link:focus-visible svg {
+  color: #faf7f0;
+}
+
 button {
   font: inherit;
 }

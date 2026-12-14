@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import PageHero from '@/components/common/PageHero'
 import Button from '@/components/ui/Button'
 import SEO from '@/components/SEO/SEO'
+import ProjectsParallaxStrip from '@/components/Projects/ProjectsParallaxStrip'
 import { projects } from '@/data/content'
-import { useLenisInstance } from '@/providers/LenisProvider'
+import { flipPopIn } from '@/lib/projectMotion'
 import {
   pagesSEO,
   getProjectSEO,
@@ -21,7 +21,6 @@ gsap.registerPlugin(ScrollTrigger)
 export default function ProjectsPage() {
   const { projectId } = useParams()
   const navigate = useNavigate()
-  const lenis = useLenisInstance()
   const gridRef = useRef(null)
   const selected = projectId
     ? projects.find((p) => p.id === projectId) || null
@@ -31,17 +30,23 @@ export default function ProjectsPage() {
 
   useEffect(() => {
     if (selected) return undefined
+    const root = gridRef.current
+    if (!root) return undefined
+
     const ctx = gsap.context(() => {
-      gsap.from('.project-tile', {
-        y: 42,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.06,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: gridRef.current, start: 'top 84%' },
+      flipPopIn('.project-tile', {
+        scope: root,
+        start: 'top 92%',
+        stagger: 0.08,
+        duration: 1,
       })
-    }, gridRef)
-    return () => ctx.revert()
+    }, root)
+
+    const refresh = window.setTimeout(() => ScrollTrigger.refresh(true), 100)
+    return () => {
+      window.clearTimeout(refresh)
+      ctx.revert()
+    }
   }, [selected])
 
   useEffect(() => {
@@ -49,11 +54,6 @@ export default function ProjectsPage() {
     const exists = projects.some((p) => p.id === projectId)
     if (!exists) navigate('/projects', { replace: true })
   }, [projectId, navigate])
-
-  useEffect(() => {
-    if (lenis) lenis.scrollTo(0, { immediate: true })
-    else window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [projectId, lenis])
 
   const gallery = selected
     ? selected.gallery?.length
@@ -85,13 +85,7 @@ export default function ProjectsPage() {
           subtitle={`${selected.type} · ${selected.location}`}
         />
 
-        <motion.section
-          key={selected.id}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="bg-[#f4f0e6] px-4 py-10 sm:px-6 sm:py-14 md:px-10 md:py-20"
-        >
+        <section className="bg-[#f4f0e6] px-4 py-10 sm:px-6 sm:py-14 md:px-10 md:py-20">
           <div className="mx-auto max-w-7xl">
             <Link
               to="/projects"
@@ -169,11 +163,8 @@ export default function ProjectsPage() {
 
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {gallery.map((src, index) => (
-                  <motion.div
+                  <div
                     key={`${selected.id}-${src}-${index}`}
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.05 }}
                     className="overflow-hidden bg-[#e8e0d0]"
                   >
                     <img
@@ -181,7 +172,7 @@ export default function ProjectsPage() {
                       alt={`${selected.name} ${index + 1}`}
                       className="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-105"
                     />
-                  </motion.div>
+                  </div>
                 ))}
               </div>
 
@@ -196,7 +187,7 @@ export default function ProjectsPage() {
               </div>
             </div>
           </div>
-        </motion.section>
+        </section>
       </>
     )
   }
@@ -221,14 +212,9 @@ export default function ProjectsPage() {
         title="Project Showcase"
         subtitle="Iconic commercial interiors · Design & planning · Turnkey execution"
       />
+      <ProjectsParallaxStrip />
 
-      <motion.section
-        key="all-projects"
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
-        className="bg-[#faf7f0] px-4 py-12 sm:px-6 sm:py-16 md:px-10 md:py-24"
-      >
+      <section className="bg-[#faf7f0] px-4 py-12 sm:px-6 sm:py-16 md:px-10 md:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
@@ -253,12 +239,16 @@ export default function ProjectsPage() {
             </p>
           </div>
 
-          <div ref={gridRef} className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+          <div
+            ref={gridRef}
+            className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3"
+            style={{ perspective: '1200px' }}
+          >
             {projects.map((project) => (
               <Link
                 key={project.id}
                 to={`/projects/${project.id}`}
-                className="project-tile group block overflow-hidden text-left"
+                className="project-tile group block overflow-hidden text-left will-change-transform [transform-style:preserve-3d]"
               >
                 <article className="relative aspect-[3/4] overflow-hidden bg-[#1c1712] sm:aspect-[4/5]">
                   <img
@@ -318,7 +308,7 @@ export default function ProjectsPage() {
             ))}
           </div>
         </div>
-      </motion.section>
+      </section>
     </>
   )
 }

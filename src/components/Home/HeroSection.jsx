@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -7,8 +7,40 @@ import ArrowIcon from '@/components/ui/ArrowIcon'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const HERO_IMAGES = [
+  {
+    src: '/images/hero/workspace.png',
+    alt: 'Premium corporate workspace by GK Interior',
+  },
+  {
+    src: '/images/bim/bim-5.jpg',
+    alt: 'BIM workspace visualisation',
+  },
+  {
+    src: '/images/hero/office.jpg',
+    alt: 'Corporate office interior design',
+  },
+  {
+    src: '/images/bim/bim-1.jpg',
+    alt: 'BIM office visualisation by GK Interior',
+  },
+  {
+    src: '/images/bim/bim-4.jpg',
+    alt: 'BIM commercial interior visualisation',
+  },
+  {
+    src: '/images/bim/bim-3.jpg',
+    alt: 'BIM workspace visualisation',
+  },
+]
+
+const SLIDE_MS = 5500
+const FADE_MS = 1.1
+
 export default function HeroSection() {
   const rootRef = useRef(null)
+  const [active, setActive] = useState(0)
+  const activeRef = useRef(0)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -19,7 +51,7 @@ export default function HeroSection() {
         .from('.hero-cta', { y: 18, opacity: 0, duration: 0.75 }, '-=0.5')
         .from('.hero-scroll', { opacity: 0, duration: 0.7 }, '-=0.35')
 
-      gsap.to('.hero-media img', {
+      gsap.to('.hero-slide img', {
         scale: 1.1,
         ease: 'none',
         scrollTrigger: {
@@ -34,19 +66,72 @@ export default function HeroSection() {
     return () => ctx.revert()
   }, [])
 
+  useEffect(() => {
+    // Soft preload remaining hero images
+    HERO_IMAGES.forEach(({ src }, i) => {
+      if (i === 0) return
+      const img = new Image()
+      img.src = src
+    })
+  }, [])
+
+  useEffect(() => {
+    const slides = rootRef.current?.querySelectorAll('.hero-slide')
+    if (!slides?.length) return undefined
+
+    gsap.set(slides, { autoAlpha: 0 })
+    gsap.set(slides[0], { autoAlpha: 1 })
+    activeRef.current = 0
+
+    const id = window.setInterval(() => {
+      const current = activeRef.current
+      const next = (current + 1) % HERO_IMAGES.length
+
+      gsap.to(slides[current], {
+        autoAlpha: 0,
+        duration: FADE_MS,
+        ease: 'power2.inOut',
+      })
+      gsap.fromTo(
+        slides[next],
+        { autoAlpha: 0, scale: 1.04 },
+        {
+          autoAlpha: 1,
+          scale: 1,
+          duration: FADE_MS,
+          ease: 'power2.inOut',
+        }
+      )
+
+      activeRef.current = next
+      setActive(next)
+    }, SLIDE_MS)
+
+    return () => window.clearInterval(id)
+  }, [])
+
   return (
     <section
       ref={rootRef}
       className="relative flex min-h-[100svh] items-end overflow-hidden"
     >
       <div className="hero-media absolute inset-0">
-        <img
-          src="/images/hero/workspace.png"
-          alt="Premium corporate interior by GK Interior"
-          className="h-full w-full object-cover"
-        />
+        {HERO_IMAGES.map((image, index) => (
+          <div
+            key={image.src}
+            className="hero-slide absolute inset-0"
+            style={{ opacity: index === 0 ? 1 : 0 }}
+            aria-hidden={index !== active}
+          >
+            <img
+              src={image.src}
+              alt={image.alt}
+              className="h-full w-full object-cover"
+            />
+          </div>
+        ))}
         <div
-          className="absolute inset-0"
+          className="pointer-events-none absolute inset-0 z-[1]"
           style={{
             background:
               'linear-gradient(180deg, rgba(8,6,4,0.72) 0%, rgba(8,6,4,0.35) 40%, rgba(8,6,4,0.62) 70%, rgba(8,6,4,0.88) 100%)',
@@ -102,15 +187,34 @@ export default function HeroSection() {
           </Link>
         </div>
 
-        <div
-          className="hero-scroll mt-10 flex items-center gap-3 text-[10px] uppercase tracking-[0.18em] sm:mt-14 sm:gap-4 sm:text-[12px] sm:tracking-[0.24em]"
-          style={{ color: 'rgba(250,247,240,0.7)' }}
-        >
-          <span
-            className="inline-block h-px w-8 sm:w-12"
-            style={{ backgroundColor: 'rgba(250,247,240,0.45)' }}
-          />
-          {SITE.motto}
+        <div className="mt-8 flex items-center gap-4 sm:mt-10">
+          <div
+            className="hero-scroll flex items-center gap-3 text-[10px] uppercase tracking-[0.18em] sm:gap-4 sm:text-[12px] sm:tracking-[0.24em]"
+            style={{ color: 'rgba(250,247,240,0.7)' }}
+          >
+            <span
+              className="inline-block h-px w-8 sm:w-12"
+              style={{ backgroundColor: 'rgba(250,247,240,0.45)' }}
+            />
+            {SITE.motto}
+          </div>
+
+          <div className="ml-auto flex items-center gap-2" aria-hidden>
+            {HERO_IMAGES.map((_, index) => (
+              <span
+                key={index}
+                className="h-1 w-1 rounded-full transition-all duration-500 sm:h-1.5 sm:w-1.5"
+                style={{
+                  backgroundColor:
+                    index === active
+                      ? '#d4b56a'
+                      : 'rgba(250,247,240,0.35)',
+                  width: index === active ? 18 : undefined,
+                  borderRadius: 999,
+                }}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

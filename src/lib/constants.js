@@ -12,6 +12,10 @@ export const SITE = {
     name: 'Govind Ram',
     role: 'Founder & Director',
   },
+  social: {
+    instagram: 'https://www.instagram.com/gk_interior98/',
+    linkedin: 'https://www.linkedin.com/company/145585251/',
+  },
 }
 
 export const NAV_LINKS = [

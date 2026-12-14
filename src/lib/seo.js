@@ -47,10 +47,10 @@ export const pagesSEO = {
   projects: {
     title: 'Projects Showcase | Commercial Office Interiors by GK Interior',
     description:
-      'Explore GK Interior commercial projects including Navraj Sales Gallery, M3M Urbana, Rise Infraventure, Baani Address, and more corporate office interiors.',
+      'Explore GK Interior projects including Extreme Group Suncity, Navraj Sales Gallery, M3M Urbana, Rise Infraventure, Baani Address, and more commercial interiors.',
     path: '/projects',
     keywords:
-      'GK Interior projects, commercial office interiors portfolio, Navraj sales gallery, M3M Urbana interiors, Gurugram office projects',
+      'GK Interior projects, Extreme Group Suncity, commercial office interiors portfolio, Navraj sales gallery, M3M Urbana interiors, Gurugram office projects',
   },
   contact: {
     title: 'Contact GK Interior | Corporate Interior Design Enquiry Gurugram',
@@ -139,7 +139,7 @@ export function organizationSchema() {
         availableLanguage: ['English', 'Hindi'],
       },
     ],
-    sameAs: [],
+    sameAs: [SITE.social.instagram, SITE.social.linkedin],
   }
 }
 

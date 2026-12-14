@@ -3,6 +3,61 @@ import { SITE, NAV_LINKS } from '@/lib/constants'
 import Logo from '@/components/common/Logo'
 import ArrowIcon from '@/components/ui/ArrowIcon'
 
+function InstagramIcon({ className }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect
+        x="3"
+        y="3"
+        width="18"
+        height="18"
+        rx="5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="4.2"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" />
+    </svg>
+  )
+}
+
+function LinkedInIcon({ className }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M6.94 8.5H3.56V20.4h3.38V8.5ZM5.25 3.6a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94ZM20.44 20.4h-3.37v-5.8c0-1.38-.03-3.16-1.93-3.16-1.93 0-2.23 1.5-2.23 3.06v5.9H9.54V8.5h3.24v1.63h.05c.45-.85 1.55-1.75 3.19-1.75 3.41 0 4.42 2.24 4.42 5.16v6.86Z" />
+    </svg>
+  )
+}
+
+const SOCIAL_LINKS = [
+  {
+    label: 'Instagram',
+    href: SITE.social.instagram,
+    Icon: InstagramIcon,
+  },
+  {
+    label: 'LinkedIn',
+    href: SITE.social.linkedin,
+    Icon: LinkedInIcon,
+  },
+]
+
 export default function Footer() {
   return (
     <footer
@@ -46,6 +101,28 @@ export default function Footer() {
               >
                 {SITE.studio}
               </p>
+              <div className="mt-5">
+                <p
+                  className="text-[11px] uppercase tracking-[0.22em]"
+                  style={{ color: '#7a6f63' }}
+                >
+                  Follow us
+                </p>
+                <div className="mt-3 flex items-center gap-3">
+                  {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="social-icon-link inline-flex h-10 w-10 items-center justify-center"
+                    >
+                      <Icon className="h-[18px] w-[18px]" />
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 

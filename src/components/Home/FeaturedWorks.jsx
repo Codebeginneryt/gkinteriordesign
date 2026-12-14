@@ -4,27 +4,24 @@ import gsap from 'gsap'
 import SectionHeading from '@/components/common/SectionHeading'
 import Button from '@/components/ui/Button'
 import { projects } from '@/data/content'
+import { flipPopIn } from '@/lib/projectMotion'
 
 export default function FeaturedWorks() {
   const sectionRef = useRef(null)
   const featured = projects.slice(0, 6)
 
   useEffect(() => {
+    const root = sectionRef.current
+    if (!root) return undefined
+
     const ctx = gsap.context(() => {
-      gsap.utils.toArray('.work-card').forEach((card, i) => {
-        gsap.from(card, {
-          y: 48,
-          opacity: 0,
-          duration: 1,
-          delay: (i % 3) * 0.08,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 88%',
-          },
-        })
+      flipPopIn('.work-card', {
+        scope: root,
+        start: 'top 92%',
+        stagger: 0.08,
+        duration: 1,
       })
-    }, sectionRef)
+    }, root)
     return () => ctx.revert()
   }, [])
 
@@ -42,12 +39,15 @@ export default function FeaturedWorks() {
           </Button>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:mt-14 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          className="mt-10 grid gap-4 sm:mt-14 sm:gap-5 md:grid-cols-2 lg:grid-cols-3"
+          style={{ perspective: '1200px' }}
+        >
           {featured.map((project) => (
             <Link
               key={project.id}
               to={`/projects/${project.id}`}
-              className="work-card group block overflow-hidden"
+              className="work-card group block overflow-hidden [transform-style:preserve-3d] will-change-transform"
             >
               <article className="relative aspect-[3/4] w-full overflow-hidden bg-[#1c1712] sm:aspect-[4/5]">
                 <img
@@ -55,7 +55,6 @@ export default function FeaturedWorks() {
                   alt={project.name}
                   className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
                 />
-                {/* Strong bottom wash so title stays readable */}
                 <div
                   className="pointer-events-none absolute inset-0"
                   style={{

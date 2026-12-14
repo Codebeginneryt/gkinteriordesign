@@ -3,6 +3,7 @@ import BrandStory from '@/components/Home/BrandStory'
 import FounderSection from '@/components/Home/FounderSection'
 import ServicesPreview from '@/components/Home/ServicesPreview'
 import FeaturedWorks from '@/components/Home/FeaturedWorks'
+import HorizontalParallax from '@/components/Home/HorizontalParallax'
 import ProcessStrip from '@/components/Home/ProcessStrip'
 import CtaBanner from '@/components/Home/CtaBanner'
 import SEO from '@/components/SEO/SEO'
@@ -28,6 +29,7 @@ export default function HomePage() {
       <FounderSection />
       <ServicesPreview />
       <FeaturedWorks />
+      <HorizontalParallax />
       <ProcessStrip />
       <CtaBanner />
     </>
