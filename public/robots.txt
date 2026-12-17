@@ -1,16 +1,27 @@
 # GK Interior — https://gkinteriordesign.com
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /*?*utm_
 
 # Sitemaps
 Sitemap: https://gkinteriordesign.com/sitemap.xml
 
-# Common crawlers
+# Google
 User-agent: Googlebot
 Allow: /
+Crawl-delay: 0
 
+User-agent: Googlebot-Image
+Allow: /images/
+
+# Bing
 User-agent: Bingbot
 Allow: /
 
+# Others
 User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Slurp
 Allow: /

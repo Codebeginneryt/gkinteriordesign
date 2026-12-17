@@ -7,7 +7,13 @@ import HorizontalParallax from '@/components/Home/HorizontalParallax'
 import ProcessStrip from '@/components/Home/ProcessStrip'
 import CtaBanner from '@/components/Home/CtaBanner'
 import SEO from '@/components/SEO/SEO'
-import { pagesSEO, localBusinessSchema, breadcrumbSchema } from '@/lib/seo'
+import {
+  pagesSEO,
+  localBusinessSchema,
+  breadcrumbSchema,
+  faqSchema,
+  projectsItemListSchema,
+} from '@/lib/seo'
 
 export default function HomePage() {
   const seo = pagesSEO.home
@@ -21,6 +27,8 @@ export default function HomePage() {
         keywords={seo.keywords}
         schemas={[
           localBusinessSchema(),
+          faqSchema(),
+          projectsItemListSchema(),
           breadcrumbSchema([{ name: 'Home', path: '/' }]),
         ]}
       />

@@ -84,11 +84,11 @@ export default function AboutPage() {
       </section>
 
       <section className="grid lg:grid-cols-2">
-        <div className="relative min-h-[50vh]">
+        <div className="relative min-h-[50vh] overflow-hidden bg-cream-deep">
           <img
-            src="/images/rebim-1/office-5.jpg"
-            alt="Workspace crafted by GK Interior"
-            className="absolute inset-0 h-full w-full object-cover"
+            src="/images/team/govind-ram.jpg"
+            alt="Govind Ram, Founder & Director of GK Interior"
+            className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
           />
         </div>
         <div className="flex flex-col justify-center bg-cream-soft px-5 py-12 sm:px-8 sm:py-16 md:px-14 lg:px-16">

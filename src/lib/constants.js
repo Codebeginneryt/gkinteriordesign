@@ -15,8 +15,15 @@ export const SITE = {
   social: {
     instagram: 'https://www.instagram.com/gk_interior98/',
     linkedin: 'https://www.linkedin.com/company/145585251/',
+    instagramHandle: '@gk_interior98',
   },
 }
+
+/** Ordered social profiles for SEO sameAs / rel=me */
+export const SOCIAL_PROFILES = [
+  SITE.social.instagram,
+  SITE.social.linkedin,
+]
 
 export const NAV_LINKS = [
   { label: 'About Us', path: '/about' },

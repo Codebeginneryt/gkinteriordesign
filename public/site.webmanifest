@@ -1,12 +1,15 @@
 {
   "name": "GK Interior | Inside Studio",
   "short_name": "GK Interior",
-  "description": "Corporate interior design and turnkey fit-out solutions in Gurugram.",
+  "description": "Corporate interior design, space planning, and turnkey fit-out solutions in Gurugram by GK Interior Inside Studio.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#f4f0e6",
   "theme_color": "#f4f0e6",
   "lang": "en-IN",
+  "categories": ["business", "lifestyle", "design"],
   "icons": [
     {
       "src": "/images/brand/logo.svg",
@@ -17,7 +20,8 @@
     {
       "src": "/images/brand/logo-transparent.png",
       "sizes": "263x198",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

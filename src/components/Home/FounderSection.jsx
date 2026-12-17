@@ -68,11 +68,11 @@ export default function FounderSection() {
           </div>
         </div>
 
-        <div className="founder-image order-1 relative min-h-[42vh] overflow-hidden sm:min-h-[55vh] lg:order-2">
+        <div className="founder-image order-1 relative min-h-[42vh] overflow-hidden bg-cream-deep sm:min-h-[55vh] lg:order-2">
           <img
-            src="/images/rebim-2/interior-3.png"
-            alt="Interior crafted under GK Interior leadership"
-            className="absolute inset-0 h-full w-full object-cover"
+            src="/images/team/govind-ram.jpg"
+            alt="Govind Ram, Founder & Director of GK Interior"
+            className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
           />
           <div className="absolute inset-0 bg-gradient-to-l from-transparent to-cream/10" />
         </div>

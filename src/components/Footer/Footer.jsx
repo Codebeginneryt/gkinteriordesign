@@ -114,8 +114,9 @@ export default function Footer() {
                       key={label}
                       href={href}
                       target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
+                      rel="me noopener noreferrer"
+                      aria-label={`${label} — GK Interior`}
+                      title={`Follow GK Interior on ${label}`}
                       className="social-icon-link inline-flex h-10 w-10 items-center justify-center"
                     >
                       <Icon className="h-[18px] w-[18px]" />
