@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import PageHero from '@/components/common/PageHero'
+import LazyImage from '@/components/common/LazyImage'
 import Button from '@/components/ui/Button'
 import SEO from '@/components/SEO/SEO'
 import { aboutCopy, whyUs, qualityFocus } from '@/data/content'
@@ -32,7 +33,7 @@ export default function AboutPage() {
         description={seo.description}
         path={seo.path}
         keywords={seo.keywords}
-        image="/images/rebim-2/interior-6.png"
+        image="/images/rebim-2/interior-6.jpg"
         schemas={[
           breadcrumbSchema([
             { name: 'Home', path: '/' },
@@ -43,7 +44,7 @@ export default function AboutPage() {
       <PageHero
         title="About Us"
         subtitle="Corporate interior design & turnkey fit-out solutions"
-        image="/images/rebim-2/interior-6.png"
+        image="/images/rebim-2/interior-6.jpg"
       />
 
       <section ref={contentRef} className="bg-cream px-4 py-12 sm:px-6 sm:py-20 md:px-10 md:py-28">
@@ -85,10 +86,11 @@ export default function AboutPage() {
 
       <section className="grid lg:grid-cols-2">
         <div className="relative min-h-[50vh] overflow-hidden bg-cream-deep">
-          <img
+          <LazyImage
             src="/images/team/govind-ram.jpg"
             alt="Govind Ram, Founder & Director of GK Interior"
-            className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+            fill
+            className="h-full w-full object-cover object-[center_20%]"
           />
         </div>
         <div className="flex flex-col justify-center bg-cream-soft px-5 py-12 sm:px-8 sm:py-16 md:px-14 lg:px-16">

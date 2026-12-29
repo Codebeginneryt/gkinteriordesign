@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import LazyImage from '@/components/common/LazyImage'
 
 export default function PageHero({ title, subtitle, image }) {
   return (
@@ -39,7 +40,13 @@ export default function PageHero({ title, subtitle, image }) {
           transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="relative h-[32vh] min-h-[220px] w-full overflow-hidden sm:h-[42vh] sm:min-h-[280px] md:h-[52vh]"
         >
-          <img src={image} alt="" className="h-full w-full object-cover" />
+          <LazyImage
+            src={image}
+            alt=""
+            fill
+            priority
+            className="h-full w-full object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-cream via-transparent to-cream/40" />
         </motion.div>
       )}

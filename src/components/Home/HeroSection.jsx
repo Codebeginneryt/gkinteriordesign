@@ -4,13 +4,15 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SITE } from '@/lib/constants'
 import ArrowIcon from '@/components/ui/ArrowIcon'
+import LazyImage from '@/components/common/LazyImage'
 import { DESKTOP_MQ } from '@/lib/media'
+import { blurUrl } from '@/lib/image'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const HERO_IMAGES = [
   {
-    src: '/images/hero/workspace.png',
+    src: '/images/hero/workspace.jpg',
     alt: 'Premium corporate workspace by GK Interior',
   },
   {
@@ -46,15 +48,40 @@ export default function HeroSection() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      tl.from('.hero-brand', { y: 20, opacity: 0, duration: 0.9 })
-        .from('.hero-line', { y: 36, opacity: 0, duration: 1 }, '-=0.5')
-        .from('.hero-sub', { y: 22, opacity: 0, duration: 0.85 }, '-=0.6')
-        .from('.hero-cta', { y: 18, opacity: 0, duration: 0.75 }, '-=0.5')
-        .from('.hero-scroll', { opacity: 0, duration: 0.7 }, '-=0.35')
+      // fromTo (not from) so React Strict Mode can't leave copy stuck at opacity 0
+      tl.fromTo(
+        '.hero-brand',
+        { y: 20, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: 0.9 }
+      )
+        .fromTo(
+          '.hero-line',
+          { y: 36, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 1 },
+          '-=0.5'
+        )
+        .fromTo(
+          '.hero-sub',
+          { y: 22, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.85 },
+          '-=0.6'
+        )
+        .fromTo(
+          '.hero-cta',
+          { y: 18, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.75 },
+          '-=0.5'
+        )
+        .fromTo(
+          '.hero-scroll',
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: 0.7 },
+          '-=0.35'
+        )
 
       // Scroll parallax on hero images — desktop only
       if (window.matchMedia(DESKTOP_MQ).matches) {
-        gsap.to('.hero-slide img', {
+        gsap.to('.hero-slide .lazy-img-main', {
           scale: 1.1,
           ease: 'none',
           scrollTrigger: {
@@ -71,8 +98,13 @@ export default function HeroSection() {
   }, [])
 
   useEffect(() => {
-    // Soft preload remaining hero images
+    // Soft preload remaining hero images (+ tiny blur for first paint)
     HERO_IMAGES.forEach(({ src }, i) => {
+      const blur = blurUrl(src)
+      if (blur) {
+        const blurImg = new Image()
+        blurImg.src = blur
+      }
       if (i === 0) return
       const img = new Image()
       img.src = src
@@ -90,6 +122,7 @@ export default function HeroSection() {
     const id = window.setInterval(() => {
       const current = activeRef.current
       const next = (current + 1) % HERO_IMAGES.length
+      const nextImg = slides[next].querySelector('.lazy-img-main')
 
       gsap.to(slides[current], {
         autoAlpha: 0,
@@ -98,28 +131,37 @@ export default function HeroSection() {
       })
       gsap.fromTo(
         slides[next],
-        { autoAlpha: 0, scale: 1.04 },
+        { autoAlpha: 0 },
         {
           autoAlpha: 1,
-          scale: 1,
           duration: FADE_MS,
           ease: 'power2.inOut',
         }
       )
+      if (nextImg) {
+        gsap.fromTo(
+          nextImg,
+          { scale: 1.04 },
+          { scale: 1, duration: FADE_MS, ease: 'power2.inOut' }
+        )
+      }
 
       activeRef.current = next
       setActive(next)
     }, SLIDE_MS)
 
-    return () => window.clearInterval(id)
+    return () => {
+      window.clearInterval(id)
+      gsap.killTweensOf(slides)
+    }
   }, [])
 
   return (
     <section
       ref={rootRef}
-      className="relative flex min-h-[100svh] items-end overflow-hidden"
+      className="relative isolate flex min-h-[100svh] items-end overflow-hidden"
     >
-      <div className="hero-media absolute inset-0">
+      <div className="hero-media pointer-events-none absolute inset-0 z-0">
         {HERO_IMAGES.map((image, index) => (
           <div
             key={image.src}
@@ -127,9 +169,11 @@ export default function HeroSection() {
             style={{ opacity: index === 0 ? 1 : 0 }}
             aria-hidden={index !== active}
           >
-            <img
+            <LazyImage
               src={image.src}
               alt={image.alt}
+              fill
+              priority={index === 0}
               className="h-full w-full object-cover"
             />
           </div>
@@ -143,7 +187,7 @@ export default function HeroSection() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-12 pt-28 sm:px-6 sm:pb-16 sm:pt-36 md:px-10 md:pb-24 md:pt-40">
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-4 pb-12 pt-28 sm:px-6 sm:pb-16 sm:pt-36 md:px-10 md:pb-24 md:pt-40">
         <p
           className="hero-brand mb-4 text-[11px] uppercase tracking-[0.22em] sm:mb-6 sm:text-[13px] sm:tracking-[0.32em]"
           style={{ color: '#d4b56a' }}

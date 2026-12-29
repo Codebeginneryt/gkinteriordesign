@@ -37,7 +37,7 @@ export default function ServicesPage() {
         description={seo.description}
         path={seo.path}
         keywords={seo.keywords}
-        image="/images/rebim-2/interior-4.png"
+        image="/images/rebim-2/interior-4.jpg"
         schemas={[
           serviceSchema(),
           breadcrumbSchema([
@@ -49,7 +49,7 @@ export default function ServicesPage() {
       <PageHero
         title="Our Services"
         subtitle="Design · Planning · Execution"
-        image="/images/rebim-2/interior-4.png"
+        image="/images/rebim-2/interior-4.jpg"
       />
 
       <section ref={ref} className="bg-cream px-4 py-12 sm:px-6 sm:py-20 md:px-10 md:py-28">

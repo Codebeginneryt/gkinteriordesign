@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import LazyImage from '@/components/common/LazyImage'
 import { projects } from '@/data/content'
 import { DESKTOP_MQ } from '@/lib/media'
 
@@ -11,10 +12,13 @@ export default function ProjectsParallaxStrip() {
   const trackRef = useRef(null)
 
   const frames = projects.flatMap((p) =>
-    (p.gallery?.slice(0, 2) || [p.image]).map((src) => ({
-      src,
-      label: p.name,
-    }))
+    (p.gallery || [p.image])
+      .filter((src) => !/\.(mp4|webm|ogg)(\?|$)/i.test(src))
+      .slice(0, 2)
+      .map((src) => ({
+        src,
+        label: p.name,
+      }))
   )
 
   useEffect(() => {
@@ -78,9 +82,10 @@ export default function ProjectsParallaxStrip() {
             key={`${frame.src}-${index}`}
             className="relative h-28 w-44 shrink-0 overflow-hidden bg-cream-deep sm:h-36 sm:w-56 md:h-40 md:w-64"
           >
-            <img
+            <LazyImage
               src={frame.src}
               alt={frame.label}
+              fill
               className="h-full w-full object-cover"
             />
           </div>

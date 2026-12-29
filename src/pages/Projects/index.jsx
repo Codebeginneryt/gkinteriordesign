@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import PageHero from '@/components/common/PageHero'
+import LazyImage from '@/components/common/LazyImage'
 import Button from '@/components/ui/Button'
 import SEO from '@/components/SEO/SEO'
 import ProjectsParallaxStrip from '@/components/Projects/ProjectsParallaxStrip'
@@ -55,11 +56,17 @@ export default function ProjectsPage() {
     if (!exists) navigate('/projects', { replace: true })
   }, [projectId, navigate])
 
+  const isVideoSrc = (src) => /\.(mp4|webm|ogg)(\?|$)/i.test(src || '')
+
   const gallery = selected
     ? selected.gallery?.length
       ? selected.gallery
       : [selected.image]
     : []
+
+  const mediaCount = gallery.length
+  const photoCount = gallery.filter((src) => !isVideoSrc(src)).length
+  const videoCount = mediaCount - photoCount
 
   if (selected) {
     return (
@@ -128,12 +135,28 @@ export default function ProjectsPage() {
                 </div>
               </div>
 
-              <div className="overflow-hidden">
-                <img
-                  src={selected.image}
-                  alt={selected.name}
-                  className="aspect-[16/10] w-full object-cover"
-                />
+              <div className="overflow-hidden bg-[#e8e0d0]">
+                {selected.video ? (
+                  <video
+                    src={selected.video}
+                    className="aspect-[16/10] w-full object-cover"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    controls
+                    poster={selected.image}
+                    aria-label={`${selected.name} project video`}
+                  />
+                ) : (
+                  <LazyImage
+                    src={selected.image}
+                    alt={selected.name}
+                    priority
+                    wrapperClassName="block aspect-[16/10] w-full"
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                )}
               </div>
             </div>
 
@@ -150,14 +173,16 @@ export default function ProjectsPage() {
                     className="mt-2 text-[clamp(1.5rem,4vw,2.25rem)] font-medium md:text-4xl"
                     style={{ color: '#1c1712' }}
                   >
-                    All images
+                    {videoCount > 0 ? 'Video & images' : 'All images'}
                   </h3>
                 </div>
                 <p
                   className="text-[13px] uppercase tracking-[0.14em]"
                   style={{ color: '#7a6f63' }}
                 >
-                  {gallery.length} photos
+                  {videoCount > 0
+                    ? `${videoCount} video · ${photoCount} photos`
+                    : `${photoCount} photos`}
                 </p>
               </div>
 
@@ -167,11 +192,26 @@ export default function ProjectsPage() {
                     key={`${selected.id}-${src}-${index}`}
                     className="overflow-hidden bg-[#e8e0d0]"
                   >
-                    <img
-                      src={src}
-                      alt={`${selected.name} ${index + 1}`}
-                      className="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-105"
-                    />
+                    {isVideoSrc(src) ? (
+                      <video
+                        src={src}
+                        className="aspect-[4/3] w-full object-cover"
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        controls
+                        poster={selected.image}
+                        aria-label={`${selected.name} video ${index + 1}`}
+                      />
+                    ) : (
+                      <LazyImage
+                        src={src}
+                        alt={`${selected.name} ${index + 1}`}
+                        wrapperClassName="block aspect-[4/3] w-full"
+                        className="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-105"
+                      />
+                    )}
                   </div>
                 ))}
               </div>
@@ -251,11 +291,25 @@ export default function ProjectsPage() {
                 className="project-tile group block overflow-hidden text-left will-change-transform [transform-style:preserve-3d]"
               >
                 <article className="relative aspect-[3/4] overflow-hidden bg-[#1c1712] sm:aspect-[4/5]">
-                  <img
-                    src={project.image}
-                    alt={project.name}
-                    className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
+                  {project.video ? (
+                    <video
+                      src={project.video}
+                      poster={project.image}
+                      className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      aria-hidden
+                    />
+                  ) : (
+                    <LazyImage
+                      src={project.image}
+                      alt={project.name}
+                      fill
+                      className="object-cover transition duration-700 group-hover:scale-105"
+                    />
+                  )}
                   <div
                     className="pointer-events-none absolute inset-0"
                     style={{

@@ -113,7 +113,7 @@ export function organizationSchema() {
     image: [
       DEFAULT_OG_IMAGE,
       absoluteImage('/images/team/govind-ram.jpg'),
-      absoluteImage('/images/hero/workspace.png'),
+      absoluteImage('/images/hero/workspace.jpg'),
     ],
     description: pagesSEO.home.description,
     email: SITE.email,

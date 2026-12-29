@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import Button from '@/components/ui/Button'
+import LazyImage from '@/components/common/LazyImage'
 import { SITE } from '@/lib/constants'
 import { aboutCopy } from '@/data/content'
 import { DESKTOP_MQ } from '@/lib/media'
@@ -69,10 +70,11 @@ export default function FounderSection() {
         </div>
 
         <div className="founder-image order-1 relative min-h-[42vh] overflow-hidden bg-cream-deep sm:min-h-[55vh] lg:order-2">
-          <img
+          <LazyImage
             src="/images/team/govind-ram.jpg"
             alt="Govind Ram, Founder & Director of GK Interior"
-            className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+            fill
+            className="h-full w-full object-cover object-[center_20%]"
           />
           <div className="absolute inset-0 bg-gradient-to-l from-transparent to-cream/10" />
         </div>

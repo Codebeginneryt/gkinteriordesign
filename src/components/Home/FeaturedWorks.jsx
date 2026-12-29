@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import SectionHeading from '@/components/common/SectionHeading'
+import LazyImage from '@/components/common/LazyImage'
 import Button from '@/components/ui/Button'
 import { projects } from '@/data/content'
 import { flipPopIn } from '@/lib/projectMotion'
@@ -50,11 +51,25 @@ export default function FeaturedWorks() {
               className="work-card group block overflow-hidden [transform-style:preserve-3d] will-change-transform"
             >
               <article className="relative aspect-[3/4] w-full overflow-hidden bg-[#1c1712] sm:aspect-[4/5]">
-                <img
-                  src={project.image}
-                  alt={project.name}
-                  className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
-                />
+                {project.video ? (
+                  <video
+                    src={project.video}
+                    poster={project.image}
+                    className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    aria-hidden
+                  />
+                ) : (
+                  <LazyImage
+                    src={project.image}
+                    alt={project.name}
+                    fill
+                    className="object-cover transition duration-700 ease-out group-hover:scale-105"
+                  />
+                )}
                 <div
                   className="pointer-events-none absolute inset-0"
                   style={{

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Button from '@/components/ui/Button'
+import LazyImage from '@/components/common/LazyImage'
 import { projects } from '@/data/content'
 import { DESKTOP_MQ } from '@/lib/media'
 
@@ -28,7 +29,7 @@ const FRAME_EXTRAS = [
     to: '/projects',
   },
   {
-    src: '/images/rebim-2/interior-3.png',
+    src: '/images/rebim-2/interior-3.jpg',
     label: 'Interior study',
     meta: 'Material & light',
     to: '/projects',
@@ -148,9 +149,10 @@ export default function HorizontalParallax() {
                         : 'h-[34vh] max-h-[360px] sm:h-[40vh]'
                     }`}
                   >
-                    <img
+                    <LazyImage
                       src={slide.src}
                       alt={slide.label}
+                      fill
                       className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>

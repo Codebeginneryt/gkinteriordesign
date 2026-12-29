@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Button from '@/components/ui/Button'
+import LazyImage from '@/components/common/LazyImage'
 import { aboutCopy } from '@/data/content'
 import { DESKTOP_MQ } from '@/lib/media'
 
@@ -43,10 +44,11 @@ export default function BrandStory() {
     <section ref={sectionRef} className="overflow-x-hidden bg-cream">
       <div className="grid min-h-[80vh] lg:grid-cols-2">
         <div className="brand-image relative min-h-[42vh] overflow-hidden sm:min-h-[50vh] lg:min-h-full">
-          <img
+          <LazyImage
             src="/images/hero/reception.jpg"
             alt="Navraj sales gallery reception"
-            className="absolute inset-0 h-full w-full object-cover"
+            fill
+            className="h-full w-full object-cover"
           />
         </div>
 
